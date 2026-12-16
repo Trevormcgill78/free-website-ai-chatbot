@@ -14,7 +14,6 @@ const chat = makeChat({ config, knowledge });
 
 // Only what the browser needs. The model, limits on the server and your knowledge stay here.
 const publicSettings = {
-  businessName: config.businessName,
   panelTitle: config.panelTitle || config.businessName,
   welcome: config.welcome || '',
   starters: (config.starters || []).slice(0, 3),

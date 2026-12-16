@@ -24,7 +24,7 @@ A chat bubble for the corner of your website. Visitors click it and ask question
 
 - It runs on Google Gemini's free tier and Cloudflare's free plan, so it costs nothing to run.
 - It only talks about your business. Ask it for a poem or the news and it politely says no.
-- It never makes things up. If the answer is not in your facts, it says it is not sure and tells visitors how to reach you.
+- It is told never to make things up. If the answer is not in your facts, it says it is not sure and tells visitors how to reach you.
 - It never asks visitors for personal information.
 - Built in limits stop anyone from using up your free quota.
 - You add it to your site with one line, like this:
@@ -54,13 +54,13 @@ The API key is like a password that lets your chat use Gemini. Keep it private.
 2. If this is your first visit, accept the terms. Google AI Studio makes a project for you.
 3. On the **API Keys** page, click **Create API key** (top right).
 4. Pick your project, or create a new one, and confirm.
-5. Your new key shows in the list. Click the copy icon next to it. You will paste it in step 5 of [Put it online](#5-put-it-online).
+5. Your new key shows in the list. Click the copy icon next to it. You will paste it in step 4 of [Put it online](#5-put-it-online).
 
 Good to know about the free tier:
 
 - The free tier has limits on how many questions Gemini answers per minute and per day. They change from time to time. To see yours, click **Rate Limit** in the left menu of AI Studio. Limits count per project, and the daily limit resets at midnight Pacific time.
 - Google may use what visitors type on the free tier, and the answers, to improve its products, and people at Google may read them. So the bot never asks for personal information. Do not add anything private to your business facts.
-- Never paste your key into a file, an email or a chat. If it leaks, delete it on the **API Keys** page and create a new one.
+- Never paste your key into an email, a chat or any file you share or upload. The only file it may go in is **.dev.vars** on your own computer, if you try the chat there first (see the end of [Put it online](#5-put-it-online)). If it leaks, delete it on the **API Keys** page and create a new one.
 
 ## 4. Teach the bot your business
 
@@ -72,7 +72,11 @@ The bot knows only what is in **knowledge.md**. It starts with the Sunny Side Ba
    - Write every price, hour and rule exactly. The bot repeats them word for word.
    - Add a list of common questions with their answers.
    - Add how to reach you: phone, address, website.
-3. Open **config.js** and change `businessName` to your business name.
+3. Open **config.js** and replace the bakery's words with yours:
+   - `businessName`: your business name.
+   - `panelTitle`, `welcome` and `starters`: what visitors see when they open the chat.
+   - `button`: your own button text and link, or `text: ''` to hide it.
+   - `busyMessage`: what visitors see when the chat cannot answer. Put your own phone number or contact page here.
 4. Save both files.
 
 **knowledge.example.md** keeps the bakery sample, so you can look back at it any time.
@@ -87,7 +91,8 @@ Tips:
 
 You will run a few commands in a terminal, a window where you type commands.
 
-- **Windows:** open the unzipped folder, right click an empty spot, and choose **Open in Terminal**.
+- **Windows 11:** open the unzipped folder, right click an empty spot, and choose **Open in Terminal**.
+- **Windows 10:** open the unzipped folder, click the address bar at the top, type `powershell`, and press Enter.
 - **Mac:** open **Terminal**, type `cd ` (with a space), drag the folder into the window, and press Return.
 
 Then run these commands one at a time. Press Enter after each.
@@ -326,6 +331,22 @@ button: {
 },
 ```
 
+**Busy message**
+
+What visitors see when the chat cannot answer, for example when the free tier is used up for the day. Give them another way to reach you.
+
+Before:
+
+```js
+busyMessage: 'Chat is busy right now. Please call us at 555-0142.',
+```
+
+After:
+
+```js
+busyMessage: 'Chat is busy right now. Please call us at 555-0199 or visit www.yourbakery.com/contact.',
+```
+
 ## 8. Change the Gemini model
 
 The model names live at the bottom of **config.js**:
@@ -364,7 +385,7 @@ When a limit is reached, the visitor sees a short, friendly line instead of an e
 
 The daily cap resets at midnight Pacific time, the same time as Gemini's free quota.
 
-**See what visitors ask.** The chat logs each question (with emails and phone numbers masked) and what happened. In the Cloudflare dashboard, go to **Workers & Pages**, click your Worker, then **Observability**. The free plan keeps logs for 7 days. No visitor's address or name is logged.
+**See what visitors ask.** The chat logs each question (with emails and phone numbers masked) and what happened. In the Cloudflare dashboard, go to **Workers & Pages**, click your Worker, then **Observability**. The free plan keeps logs for 7 days. No visitor's IP address is logged, but a name typed into a question stays in the log as written.
 
 How the limits work: a small Cloudflare store (a Durable Object, free on Workers Free) counts questions. It keeps a scrambled code for each visitor's connection, never the address itself, and deletes it after a day.
 
