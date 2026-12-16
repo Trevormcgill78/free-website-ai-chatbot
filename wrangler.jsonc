@@ -1,0 +1,19 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  // Your Worker's name. It becomes part of its web address: <name>.<your-subdomain>.workers.dev
+  "name": "website-chatbot",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-12-01",
+  // knowledge.md and the chat bubble's styles are bundled into the Worker as plain text.
+  "rules": [
+    { "type": "Text", "globs": ["**/*.md", "**/*.css"], "fallthrough": true }
+  ],
+  // The small store that counts questions for the limits (src/limits.js). Cloudflare creates it on
+  // the first deploy. It is free on the Workers Free plan.
+  "durable_objects": {
+    "bindings": [{ "name": "LIMITS", "class_name": "ChatLimits" }]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["ChatLimits"] }],
+  // Keeps the question log (see README.md, "Limits and costs").
+  "observability": { "enabled": true }
+}
